@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Masaha.Checks</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <Compile Include="../EngineChecks/ScopeTest.cs" Link="ScopeTest.cs"/>
+    <Compile Include="../EngineChecks/Integrity.cs" Link="Integrity.cs"/>
+  </ItemGroup>
+  <ItemGroup><Compile Include="../Qualification/Budget.cs" Link="Qualification/Budget.cs" /></ItemGroup>
+</Project>

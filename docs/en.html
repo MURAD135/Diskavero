@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1021">
+<title>Diskavero · Storage analyzer for Windows</title>
+<meta name="description" content="Explore files, compare disk usage and export redacted reports with Diskavero, a local Windows storage analyzer in English and Arabic.">
+<link rel="alternate" hreflang="ar" href="./">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="diskavero.svg">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap"><a class="brand" href="en.html"><img width="44" height="44" src="diskavero.svg" alt=""><span>Diskavero<small>Developed by Murad Adnan Khayoon</small></span></a>
+<nav aria-label="Navigation"><a href="#tour">App</a><a href="#privacy">Privacy</a><a href="#build">Get started</a></nav>
+<a class="lang" lang="ar" href="./"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>العربية</a></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div class="intro">
+<div class="eyebrow" dir="ltr"><i></i>WINDOWS 11 · x64 <b>0.5.2-alpha</b></div>
+<h1>What’s filling<br><em>your drive?</em></h1>
+<p>Spot large files and folders on an interactive map. Diskavero shows how your storage adds up, right on your Windows PC.</p>
+<div class="actions"><a class="primary" href="https://github.com/MURAD135/Diskavero">View on GitHub <span aria-hidden="true">↗</span></a><a class="outline" href="#build">Build the app <span aria-hidden="true">↓</span></a></div>
+</div>
+<div class="demo">
+<div class="bar"><strong>Storage map</strong><span>Interactive sample</span></div>
+<div class="map" role="group" aria-label="Select a category from sample data">
+<button class="tile t0" type="button" aria-pressed="true" data-count="82" data-share="40" data-size="64"><strong>Videos</strong><span dir="ltr">64 GB</span></button>
+<button class="tile t1" type="button" aria-pressed="false" data-count="245" data-share="20" data-size="32"><strong>Projects</strong><span dir="ltr">32 GB</span></button>
+<button class="tile t2" type="button" aria-pressed="false" data-count="814" data-share="10" data-size="16"><strong>Photos</strong><span dir="ltr">16 GB</span></button>
+<button class="tile t3" type="button" aria-pressed="false" data-count="68" data-share="15" data-size="24"><strong>Games</strong><span dir="ltr">24 GB</span></button>
+<button class="tile t4" type="button" aria-pressed="false" data-count="91" data-share="15" data-size="24"><strong>Other</strong><span dir="ltr">24 GB</span></button>
+</div>
+<div class="metric" aria-live="polite" aria-atomic="true"><strong id="item">Videos</strong><span><bdi id="files">82</bdi> files</span><bdi id="percent" dir="ltr">40% · 64 GB</bdi></div>
+<p class="hint">Select a tile to explore. This demo never reads your files.</p>
+</div>
+</section>
+<section class="tour" id="tour"><div><div class="kicker">INSIDE DISKAVERO</div>
+<h2>From drive to file</h2>
+<ol>
+<li><strong>Choose a scope</strong><p>Pick a local drive or just one folder. Scanning starts when you ask.</p></li>
+<li><strong>Compare sizes</strong><p>Compare logical and allocated sizes. See when a scan is incomplete.</p></li>
+<li><strong>Keep a report</strong><p>Save CSV or JSON with names, paths and timestamps hidden by default.</p></li>
+</ol></div>
+<figure><a href="app-en.png"><img src="app-en.png" width="1265" height="842" loading="lazy" alt="Diskavero start screen with folder picker and Smart scan selected"></a><figcaption>App screenshot with sample data · Open full size</figcaption></figure>
+</section>
+<section id="build" class="info"><div class="kicker">01 / WINDOWS</div><h2>Build the alpha</h2>
+<p>This is a source release. Use Windows 11 x64 with a patched .NET 10 SDK. Download and extract the source, then run this command from the project folder.</p>
+<pre dir="ltr"><code>dotnet run --project Desktop/Desktop.csproj -c Release</code></pre>
+<a class="download" href="https://github.com/MURAD135/Diskavero/archive/refs/heads/main.zip">Download source (ZIP) ↓</a>
+<p class="fine">The standalone build has not passed clean Windows startup verification. No executable is hosted here. Keep system protections enabled.</p>
+</section>
+<section id="privacy" class="info"><div class="kicker">02 / PRIVACY</div><h2>Your files stay local</h2>
+<p>The desktop app reads file metadata locally and does not send scans to a server. Even a redacted report can reveal file sizes and folder structure. Review it before sharing.</p>
+<p>This site adds no analytics or cookies. GitHub Pages logs visitor IP addresses for security.</p>
+<a href="https://github.com/MURAD135/Diskavero/blob/main/SECURITY.md">Security and privacy guide ↗</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy ↗</a></section>
+</main>
+<footer class="wrap"><span>Created &amp; Developed by Murad Adnan Khayoon</span><span dir="ltr">© 2026 Murad Adnan Khayoon</span><a href="https://github.com/MURAD135/Diskavero">GitHub ↗</a></footer>
+</body></html>

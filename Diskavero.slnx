@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Checks/Checks.csproj" />
+  <Project Path="Core/Core.csproj" />
+  <Project Path="Desktop/Desktop.csproj" />
+  <Project Path="IncrementalChecks/IncrementalChecks.csproj" />
+  <Project Path="IncrementalLab/IncrementalLab.csproj" />
+  <Project Path="MftChecks/MftChecks.csproj" />
+  <Project Path="MftLab/MftLab.csproj" />
+  <Project Path="UiChecks/UiChecks.csproj" />
+</Solution>

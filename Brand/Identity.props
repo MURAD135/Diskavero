@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.5.2-alpha</Version>
+    <Product>Diskavero</Product>
+    <ArabicProduct>ديسكافيرو</ArabicProduct>
+    <ProductSummary>Advanced Storage Analyzer</ProductSummary>
+    <ProductTagline>Understand every byte.</ProductTagline>
+    <Authors>Murad Adnan Khayoon</Authors>
+    <Company>$(Authors)</Company>
+    <ArabicAuthor>مراد عدنان خيون</ArabicAuthor>
+    <Copyright>© 2026 $(Authors)</Copyright>
+    <ArabicCopyright>حقوق النشر © 2026 $(ArabicAuthor)</ArabicCopyright>
+    <AuthorProfile>https://github.com/MURAD135</AuthorProfile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)'=='Core'">
+    <AssemblyMetadata Include="ArabicProduct" Value="$(ArabicProduct)"/>
+    <AssemblyMetadata Include="ArabicAuthor" Value="$(ArabicAuthor)"/>
+    <AssemblyMetadata Include="ArabicCopyright" Value="$(ArabicCopyright)"/>
+    <AssemblyMetadata Include="ProductSummary" Value="$(ProductSummary)"/>
+    <AssemblyMetadata Include="ProductTagline" Value="$(ProductTagline)"/>
+    <AssemblyMetadata Include="AuthorProfile" Value="$(AuthorProfile)"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Masaha.MftChecks</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MftLab/MftLab.csproj" />
+  </ItemGroup>
+  <ItemGroup><Compile Include="../Qualification/Budget.cs" Link="Qualification/Budget.cs" /></ItemGroup>
+</Project>

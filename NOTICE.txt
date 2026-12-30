@@ -1,0 +1,14 @@
+Diskavero 0.5.2-alpha | ديسكافيرو
+Created & Developed by Murad Adnan Khayoon
+إنشاء وتطوير مراد عدنان خيون
+© 2026 Murad Adnan Khayoon. All rights reserved for original software and artwork.
+https://github.com/MURAD135
+
+Public source preview. No additional license to use, modify or redistribute
+the original work is granted here. GitHub's applicable terms remain in effect.
+No claim of affiliation with other products is made.
+
+Microsoft .NET, WPF, Windows and system fonts are subject to their own terms.
+This repository does not bundle the SDK, runtime, fonts or Windows binaries.
+See https://github.com/dotnet/runtime and https://github.com/dotnet/wpf
+for upstream notices and license information.

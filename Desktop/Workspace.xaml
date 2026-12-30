@@ -1,0 +1,310 @@
+<UserControl x:Class="Masaha.Desktop.Workspace" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Foreground="{DynamicResource Ink}" Background="{DynamicResource Base}" TextOptions.TextFormattingMode="Display"
+ UseLayoutRounding="True" SnapsToDevicePixels="True" PreviewKeyDown="Keys">
+ <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/Diskavero;component/System.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></UserControl.Resources>
+ <Grid>
+ <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" x:Name="Viewport">
+ <Grid x:Name="Sheet" MinWidth="820" MinHeight="570">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel x:Name="TopBar" Margin="23,14,23,9" LastChildFill="False">
+   <StackPanel Orientation="Horizontal"><Image Width="36" Height="36" Source="/Diskavero;component/Diskavero.png" FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource Brand}" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <TextBlock Text="{DynamicResource Brand}" FontSize="21" FontWeight="SemiBold" Margin="11,0" VerticalAlignment="Center"/>
+    <Border Width="1" Height="18" Background="{DynamicResource Line}" Margin="3,0"/>
+    <TextBlock x:Name="DeveloperSignature" Text="{DynamicResource Byline}" AutomationProperties.Name="{DynamicResource Byline}"
+               FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="10,1,4,0" Focusable="False"/>
+   </StackPanel>
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button x:Name="LanguageButton" MinWidth="106" HorizontalContentAlignment="Stretch" Click="LanguageClick" Tag="&#xE774;" Content="{DynamicResource OtherLanguage}"  />
+    <Button x:Name="Theme" MinWidth="96" HorizontalContentAlignment="Stretch" Click="ThemeClick" Tag="{DynamicResource SunMoon}" Content="{DynamicResource ThemeLabel}"  />
+    <Button x:Name="About" Click="OpenAbout" Tag="&#xE946;" AutomationProperties.Name="{DynamicResource AboutTitle}" ToolTip="{DynamicResource AboutTitle}" Padding="7"/><Button x:Name="Prefs" Click="OpenSettings" Tag="&#xE713;"   AutomationProperties.Name="{DynamicResource PrefsTitle}" ToolTip="{DynamicResource PrefsTitle}" Padding="7" />
+   </StackPanel>
+  </DockPanel>
+  <Grid x:Name="StartPane" Grid.Row="1" MaxWidth="840" Margin="38,8" VerticalAlignment="Center">
+   <StackPanel>
+    <TextBlock Text="{DynamicResource Heading}" FontSize="34" FontWeight="SemiBold"/>
+    <TextBlock Text="{DynamicResource Intro}" Style="{StaticResource Hint}" Margin="0,6,0,24" FontSize="16"/>
+    <DockPanel Margin="0,0,0,5"><Button  Click="RefreshDrives" Tag="&#xE72C;"   AutomationProperties.Name="{DynamicResource Refresh}" ToolTip="{DynamicResource Refresh}" Padding="7" DockPanel.Dock="Right"/><TextBlock Text="{DynamicResource Drives}" Style="{StaticResource Label}" /></DockPanel>
+    <ScrollViewer x:Name="DriveScroll" MaxHeight="268" VerticalScrollBarVisibility="Auto"><UniformGrid Columns="1" x:Name="DriveTiles"/></ScrollViewer>
+    <Border Style="{StaticResource Card}" Margin="0,10,0,0" Padding="20,14">
+     <StackPanel>
+     <DockPanel>
+      <Button x:Name="Browse" Click="Choose" Tag="&#xE8E5;" Content="{DynamicResource BrowseLabel}" Style="{StaticResource Sub}" DockPanel.Dock="Right" VerticalAlignment="Bottom"/>
+      <StackPanel Margin="0,0,12,0"><TextBlock Text="{DynamicResource Scope}" Style="{StaticResource Hint}" Margin="3,0,0,5"/>
+       <TextBox x:Name="Target" AutomationProperties.Name="{DynamicResource Scope}" FlowDirection="LeftToRight" TextChanged="OnTargetChanged" MaxLength="32760" MinHeight="38"/>
+      </StackPanel>
+     </DockPanel>
+     <DockPanel Margin="2,14,2,0">
+      <TextBlock Text="{DynamicResource ScanMethod}" Style="{StaticResource Label}" Margin="0,0,14,0"/>
+      <Border Background="{DynamicResource Soft}" CornerRadius="9" Padding="3" Margin="0,0,16,0">
+       <UniformGrid Columns="2" MinWidth="218">
+        <RadioButton x:Name="Smart" GroupName="Engine" Content="{DynamicResource SmartLabel}" Style="{StaticResource ModeOption}" Checked="ModeChanged"/>
+        <RadioButton x:Name="Standard" GroupName="Engine" Content="{DynamicResource StandardLabel}" Style="{StaticResource ModeOption}" Checked="ModeChanged"/>
+       </UniformGrid>
+      </Border>
+      <TextBlock x:Name="ModeHint" Style="{StaticResource Hint}" AutomationProperties.LiveSetting="Polite"/>
+     </DockPanel>
+     </StackPanel>
+    </Border>
+    <TextBlock x:Name="InputError" Foreground="{DynamicResource Warn}" Margin="6,4,6,0" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Assertive"/>
+    <DockPanel Margin="0,20,0,0">
+     <Button x:Name="Analyze" Click="Begin" Tag="&#xE721;" Content="{DynamicResource Go}" Style="{StaticResource Primary}" DockPanel.Dock="Right" Padding="26,11" FontSize="16" IsEnabled="False"/>
+     <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" Foreground="{DynamicResource Muted}" Margin="4,0,10,0"/>
+     <TextBlock Text="{DynamicResource ReadOnly}" Style="{StaticResource Hint}" Margin="0,0,14,0"/>
+    </DockPanel>
+   </StackPanel>
+  </Grid>
+  <Border Grid.Row="1" x:Name="ProgressPane" Style="{StaticResource Card}" Margin="32" MaxWidth="760" VerticalAlignment="Center" Padding="32" Visibility="Collapsed">
+   <StackPanel>
+    <DockPanel Margin="0,0,0,18">
+     <Border CornerRadius="10" Background="{DynamicResource Selected}" Padding="13" Margin="0,0,14,0">
+      <TextBlock Text="&#xE9D9;" Style="{StaticResource Icon}" FontSize="24" Foreground="{DynamicResource SelInk}"/>
+     </Border>
+     <StackPanel>
+      <TextBlock x:Name="ScanPhase" Style="{StaticResource Section}" AutomationProperties.LiveSetting="Polite"/>
+      <TextBlock x:Name="ProgressMethod" Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+     </StackPanel>
+    </DockPanel>
+    <Border Background="{DynamicResource Selected}" Height="5" CornerRadius="2"><Border x:Name="Sweep" Width="120" Background="{DynamicResource Accent}" CornerRadius="2"/></Border>
+    <UniformGrid Columns="4" Margin="0,23,0,22">
+     <StackPanel><TextBlock Text="{DynamicResource FileTitle}" Style="{StaticResource DriveMetric}"/><TextBlock x:Name="SeenFiles" Style="{StaticResource PulseValue}"/></StackPanel>
+     <StackPanel><TextBlock Text="{DynamicResource DirectoryTitle}" Style="{StaticResource DriveMetric}"/><TextBlock x:Name="SeenFolders" Style="{StaticResource PulseValue}"/></StackPanel>
+     <StackPanel><TextBlock Text="{DynamicResource Duration}" Style="{StaticResource DriveMetric}"/><TextBlock x:Name="Elapsed" Style="{StaticResource PulseValue}"/></StackPanel>
+     <StackPanel><TextBlock Text="{DynamicResource Speed}" Style="{StaticResource DriveMetric}"/><TextBlock x:Name="Rate" Style="{StaticResource PulseValue}" Foreground="{DynamicResource Accent}"/></StackPanel>
+    </UniformGrid>
+    <Border Background="{DynamicResource Base}" CornerRadius="10" Padding="12">
+     <StackPanel>
+      <TextBlock x:Name="Live" FontSize="15" TextWrapping="Wrap" TextAlignment="Center"/>
+      <TextBlock x:Name="Current" Style="{StaticResource Hint}" FlowDirection="LeftToRight" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" TextAlignment="Center" Margin="0,6,0,0"/>
+     </StackPanel>
+    </Border>
+    <DockPanel Margin="0,18,0,0">
+     <Button x:Name="CancelScan" Click="Cancel" Tag="&#xE711;" Content="{DynamicResource Cancel}" Style="{StaticResource Sub}" DockPanel.Dock="Right"/>
+     <TextBlock x:Name="Completeness" Style="{StaticResource Hint}" Margin="0,0,12,0" AutomationProperties.LiveSetting="Polite"/>
+    </DockPanel>
+   </StackPanel>
+  </Border>
+  <Grid x:Name="Results" Grid.Row="1" Margin="13,0,18,0" Visibility="Collapsed">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <DockPanel x:Name="Rail" Width="208" Margin="0,6,14,0">
+    <StackPanel DockPanel.Dock="Top">
+     <Button x:Name="ChangeScope" Click="NewScan" Tag="&#xE710;" Content="{DynamicResource New}" Style="{StaticResource Nav}" />
+     <Border Height="1" Background="{DynamicResource Line}" Margin="10,10"/>
+     <Button x:Name="ByFolder" Click="ModeClick" Tag="&#xE8B7;" Content="{DynamicResource FolderTab}" Style="{StaticResource Nav}" />
+     <Button x:Name="Largest" Click="ModeClick" Tag="&#xE9F9;" Content="{DynamicResource FileTab}" Style="{StaticResource Nav}" />
+     <Button x:Name="Problems" Click="ModeClick" Tag="&#xE7BA;"  Style="{StaticResource Nav}" />
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <Border Height="1" Background="{DynamicResource Line}" Margin="10,10"/>
+     <Button x:Name="ExportPanel" Click="OpenExport" Tag="&#xE898;" Content="{DynamicResource ExportLabel}" Style="{StaticResource Nav}" />
+     <CheckBox x:Name="ShowTree" Content="{DynamicResource Folders}" IsChecked="True" Click="SwitchPanel"/>
+    </StackPanel>
+    <Border x:Name="TreeBox" Padding="7,16,0,2">
+     <DockPanel>
+      <TextBlock Text="{DynamicResource Folders}" Style="{StaticResource Hint}" DockPanel.Dock="Top" Margin="5,0,0,10"/>
+      <TreeView x:Name="Tree" SelectedItemChanged="FolderSelected" BorderThickness="0" Background="Transparent"
+       VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" AutomationProperties.Name="{DynamicResource Folders}">
+       <TreeView.Template><ControlTemplate TargetType="TreeView"><ScrollViewer Focusable="False" CanContentScroll="True" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></ControlTemplate></TreeView.Template>
+       <TreeView.ItemTemplate><HierarchicalDataTemplate ItemsSource="{Binding Branches}">
+        <StackPanel Orientation="Horizontal"><TextBlock x:Name="DirectoryIcon" Style="{StaticResource Icon}" Text="&#xE8B7;" Foreground="{DynamicResource Accent}" Margin="0,0,6,0"/>
+        <TextBlock x:Name="DirectoryName" Text="{Binding Title}" ToolTip="{Binding Title}" MaxWidth="126" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/></StackPanel>
+        <HierarchicalDataTemplate.Triggers>
+         <DataTrigger Binding="{Binding Current}" Value="True">
+          <Setter TargetName="DirectoryName" Property="FontWeight" Value="Bold"/>
+          <Setter TargetName="DirectoryIcon" Property="Text" Value="&#xE838;"/>
+         </DataTrigger>
+        </HierarchicalDataTemplate.Triggers>
+       </HierarchicalDataTemplate></TreeView.ItemTemplate>
+      </TreeView>
+     </DockPanel>
+    </Border>
+   </DockPanel>
+   <Grid Grid.Column="1" Margin="0,4,0,0">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="180"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel x:Name="ScopeBar" Margin="4,0,0,11">
+     <Button x:Name="Rescan" Click="Begin" Tag="&#xE72C;" Content="{DynamicResource Again}" Style="{StaticResource Sub}" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+     <Button x:Name="ExplainUsage" Click="OpenUsage" Tag="&#xE946;" Content="{DynamicResource UsageTitle}" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+     <Button x:Name="Diagnostics" Click="OpenDiagnostics" Tag="&#xE9D9;" Content="{DynamicResource DiagnosticsTitle}"
+      AutomationProperties.Name="{DynamicResource DiagnosticsTitle}" ToolTip="{DynamicResource DiagnosticsHint}"
+      DockPanel.Dock="Right" VerticalAlignment="Center"/>
+     <StackPanel>
+      <TextBlock x:Name="ScopeName" FlowDirection="LeftToRight" Style="{StaticResource Section}" ToolTip="{Binding Text,ElementName=RootLabel}"/>
+      <TextBlock x:Name="RootLabel" Foreground="{DynamicResource Muted}" FontSize="12" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+    </DockPanel>
+    <Border x:Name="Metrics" Grid.Row="1" Style="{StaticResource Card}" Padding="0,12"><StackPanel><UniformGrid Columns="4">
+     <Border BorderThickness="0" BorderBrush="{DynamicResource Line}" Padding="17,0"><StackPanel><TextBlock Text="{DynamicResource CountedTitle}" Style="{StaticResource Hint}" /><TextBlock x:Name="GrandTotal" Style="{StaticResource Number}" Foreground="{DynamicResource Accent}"/></StackPanel></Border>
+<Border BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Line}" Padding="17,0"><StackPanel><TextBlock Text="{DynamicResource LogicalTitle}" Style="{StaticResource Hint}" /><TextBlock x:Name="LogicalTotal" Style="{StaticResource Number}" /></StackPanel></Border>
+<Border BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Line}" Padding="17,0"><StackPanel><TextBlock Text="{DynamicResource FileTitle}" Style="{StaticResource Hint}" /><TextBlock x:Name="FileCount" Style="{StaticResource Number}" /></StackPanel></Border>
+<Border BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Line}" Padding="17,0"><StackPanel><TextBlock Text="{DynamicResource Coverage}" Style="{StaticResource Hint}" /><Viewbox x:Name="CoverageBox" HorizontalAlignment="Left" StretchDirection="DownOnly"><TextBlock x:Name="CoverageCount" Style="{StaticResource Number}" /></Viewbox></StackPanel></Border>
+    </UniformGrid>
+    <Border x:Name="VolumeStrip" Margin="14,9,14,0" Padding="0,7,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}">
+     <UniformGrid Columns="4">
+      <TextBlock x:Name="Capacity" Style="{StaticResource DriveMetric}"/>
+      <TextBlock x:Name="Used" Style="{StaticResource DriveMetric}"/>
+      <TextBlock x:Name="Available" Style="{StaticResource DriveMetric}"/>
+      <TextBlock x:Name="Gap" Style="{StaticResource DriveMetric}"/>
+     </UniformGrid>
+    </Border>
+    </StackPanel></Border>
+    <DockPanel Grid.Row="2" Margin="2,8">
+      <CheckBox DockPanel.Dock="Right" x:Name="ShowDetails" Content="{DynamicResource PropertyTitle}"  Click="SwitchPanel"/>
+      <CheckBox DockPanel.Dock="Right" x:Name="ShowMap" Content="{DynamicResource MapTitle}" IsChecked="True" Click="SwitchPanel"/>
+      <Button x:Name="FilterButton" Click="FilterClick" Tag="&#xE71C;" Content="{DynamicResource Filters}"  DockPanel.Dock="Right"/>
+      <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{DynamicResource Muted}" Margin="3,0,8,0"/>
+      <Grid>
+       <TextBox x:Name="Search" Background="{DynamicResource Surface}" FlowDirection="LeftToRight" TextChanged="SearchChanged" AutomationProperties.Name="{DynamicResource Find}" ToolTip="{DynamicResource FindHint}"/>
+       <TextBlock x:Name="Placeholder" Text="{DynamicResource FindHint}" IsHitTestVisible="False" Style="{StaticResource Hint}" Margin="14,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+      </Grid>
+    </DockPanel>
+    <Grid Grid.Row="3">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="*" MinHeight="170"/><RowDefinition Height="Auto"/><RowDefinition x:Name="MapRow" Height="200"/></Grid.RowDefinitions>
+      <Border Style="{StaticResource Card}" Padding="8,4">
+       <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel>
+         <Button x:Name="Up" Click="UpClick" Tag="&#xE74A;"   AutomationProperties.Name="{DynamicResource UpLabel}" ToolTip="{DynamicResource UpLabel}" Padding="7" />
+         <StackPanel x:Name="Breadcrumbs" Orientation="Horizontal" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource Trail}"/>
+         <TextBlock x:Name="ContextLabel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0" FlowDirection="LeftToRight" FontWeight="SemiBold"/>
+        </DockPanel>
+        <DataGrid x:Name="Rows" Grid.Row="1" IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column"
+        SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" CanUserReorderColumns="False" CanUserDeleteRows="False"
+        GridLinesVisibility="None" HorizontalGridLinesBrush="{DynamicResource Line}" RowHeight="36" CanUserResizeRows="False"
+        Background="{DynamicResource Surface}"  BorderThickness="0"
+        Foreground="{DynamicResource Ink}" VirtualizingPanel.CacheLength="0,0" VirtualizingPanel.VirtualizationMode="Recycling" EnableRowVirtualization="True" EnableColumnVirtualization="False"
+        ClipboardCopyMode="None" SelectionChanged="RowChanged" Sorting="SortRows" MouseDoubleClick="ActivateRow"
+        AutomationProperties.Name="{DynamicResource Table}">
+       
+      </DataGrid>
+        <TextBlock Grid.Row="1" x:Name="Empty" Style="{StaticResource Hint}" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+        <DockPanel Grid.Row="2">
+         <Button x:Name="Next" Click="PageClick" Tag="&#xE76C;"   AutomationProperties.Name="{DynamicResource NextLabel}" ToolTip="{DynamicResource NextLabel}" Padding="7" DockPanel.Dock="Right"/>
+         <Button x:Name="Previous" Click="PageClick" Tag="&#xE76B;"   AutomationProperties.Name="{DynamicResource PrevLabel}" ToolTip="{DynamicResource PrevLabel}" Padding="7" DockPanel.Dock="Right"/>
+         <StackPanel x:Name="PageChooser" Orientation="Horizontal" FlowDirection="LeftToRight" DockPanel.Dock="Right" Visibility="Collapsed" VerticalAlignment="Center">
+          <TextBox x:Name="PageNumber" Width="78" MaxLength="8" FlowDirection="LeftToRight" TextAlignment="Center"
+            AutomationProperties.Name="{DynamicResource PageLabel}" ToolTip="{DynamicResource JumpHint}"/>
+          <TextBlock x:Name="PageCount" Style="{StaticResource Hint}" FlowDirection="LeftToRight" Margin="3,0"/>
+          <Button x:Name="JumpPage" Click="JumpClick" Tag="&#xE751;" Padding="5" ToolTip="{DynamicResource JumpHint}"
+            AutomationProperties.Name="{DynamicResource JumpHint}"/>
+         </StackPanel>
+         <TextBlock x:Name="Range" Style="{StaticResource Hint}" Margin="10,0"/>
+        </DockPanel>
+       </Grid>
+      </Border>
+      <GridSplitter Grid.Row="1" x:Name="Divider" Height="12" Background="Transparent" HorizontalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" KeyboardIncrement="16" AutomationProperties.Name="{DynamicResource Resize}">
+       <GridSplitter.Template><ControlTemplate TargetType="GridSplitter"><Grid Background="Transparent"><Border x:Name="Grip" Height="3" CornerRadius="2" Width="42" Background="{DynamicResource Muted}"/></Grid>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Grip" Property="Height" Value="6"/><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Focus}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></GridSplitter.Template>
+      </GridSplitter>
+      <Border Grid.Row="2" x:Name="MapBox" Padding="10,7,10,10" BorderThickness="2" Focusable="True"
+       AutomationProperties.Name="{DynamicResource MapTitle}" AutomationProperties.HelpText="{DynamicResource MapKeys}">
+       <Border.Style><Style TargetType="Border" BasedOn="{StaticResource Card}"><Style.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource Focus}"/></Trigger>
+       </Style.Triggers></Style></Border.Style>
+       <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="2,0,2,7">
+         <TextBlock Text="{DynamicResource MapTitle}" Style="{StaticResource Label}" Margin="0,0,12,0" ToolTip="{DynamicResource MapKeys}"/>
+         <TextBlock Text="{DynamicResource MapLabel}" Style="{StaticResource Hint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <Canvas x:Name="Map" FlowDirection="LeftToRight" SizeChanged="MapResize" ClipToBounds="True"/>
+       </DockPanel>
+      </Border>
+     </Grid>
+     <Border x:Name="Details" Grid.Column="1" Style="{StaticResource Card}" Width="253" Padding="14" Margin="12,0,0,0" Visibility="Collapsed">
+      <DockPanel>
+       <DockPanel DockPanel.Dock="Top"><Button x:Name="CloseDetails" Click="HideDetails" Tag="&#xE711;"   AutomationProperties.Name="{DynamicResource Close}" ToolTip="{DynamicResource Close}" Padding="7" DockPanel.Dock="Right"/><TextBlock Text="{DynamicResource PropertyTitle}" Style="{StaticResource Label}" /></DockPanel>
+       <StackPanel DockPanel.Dock="Bottom">
+        <Button x:Name="CopyButton" Click="CopyPath" Tag="&#xE8C8;" Content="{DynamicResource Copy}" Style="{StaticResource Sub}" />
+        <Button x:Name="Location" Click="OpenLocation" Tag="&#xE8A7;" Content="{DynamicResource Locate}" Style="{StaticResource Primary}" />
+       </StackPanel>
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+        <TextBlock x:Name="ItemIcon" Style="{StaticResource Icon}" Margin="0,14" FontSize="36"/>
+        <TextBlock x:Name="ItemTitle" MaxHeight="44" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" FlowDirection="LeftToRight" Style="{StaticResource Label}" HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        <TextBox IsReadOnly="True" x:Name="SelectedPath" TextWrapping="Wrap" FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource PathFilter}" TextChanged="PathDisplay">
+         <TextBox.Template><ControlTemplate TargetType="TextBox">
+          <Border x:Name="Frame" Background="{DynamicResource Soft}" Padding="9,6" CornerRadius="8" BorderThickness="2">
+           <TextBlock Text="{TemplateBinding Tag}" TextWrapping="Wrap"/>
+          </Border>
+          <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Focus}"/></Trigger></ControlTemplate.Triggers>
+         </ControlTemplate></TextBox.Template>
+        </TextBox>
+        <TextBlock x:Name="Properties" Style="{StaticResource Hint}" Margin="4,10" LineHeight="24"/>
+        <CheckBox x:Name="TechnicalToggle" Content="{DynamicResource Technical}" Click="ToggleTechnical"/>
+        <TextBlock x:Name="TechnicalDetails" Visibility="Collapsed" Style="{StaticResource Hint}" Margin="4,6" LineHeight="22"/>
+       </StackPanel></ScrollViewer>
+      </DockPanel>
+     </Border>
+    </Grid>
+    <TextBlock Grid.Row="4" x:Name="DiskNote" Style="{StaticResource Hint}" Margin="3,6,3,0"/>
+   </Grid>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="24,9,24,12">
+   <TextBlock x:Name="State" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="{DynamicResource Good}" AutomationProperties.LiveSetting="Polite"/>
+   <TextBlock x:Name="Notice" AutomationProperties.LiveSetting="Polite" Style="{StaticResource Hint}"/>
+  </DockPanel>
+ </Grid>
+ </ScrollViewer>
+ <Grid x:Name="Overlay" Visibility="Collapsed" Background="#700E1527" KeyboardNavigation.TabNavigation="Cycle">
+  <Border x:Name="OverlayCard" Style="{StaticResource Card}" Margin="20" MaxWidth="540" Padding="24" VerticalAlignment="Center">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,15"><Button x:Name="ClosePanel" Click="CloseOverlay" Tag="&#xE711;" AutomationProperties.Name="{DynamicResource Close}" ToolTip="{DynamicResource Close}" Padding="7" DockPanel.Dock="Right"/><TextBlock x:Name="PanelTitle" Style="{StaticResource Section}"/></DockPanel>
+   <ScrollViewer x:Name="OverlayScroll" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <StackPanel x:Name="AboutPanel" Visibility="Collapsed">
+ <Image Width="72" Height="72" HorizontalAlignment="Center" FlowDirection="LeftToRight" Source="/Diskavero;component/Diskavero.png" AutomationProperties.Name="{DynamicResource Brand}" RenderOptions.BitmapScalingMode="HighQuality"/>
+ <TextBlock Text="{DynamicResource ProductName}" HorizontalAlignment="Center" FontSize="29" FontWeight="SemiBold" Margin="0,6,0,0" FlowDirection="LeftToRight"/>
+ <TextBlock HorizontalAlignment="Center" Text="{DynamicResource ProductSummary}" FontSize="16" FlowDirection="LeftToRight"/>
+ <TextBlock HorizontalAlignment="Center" Text="{DynamicResource ProductTagline}" FlowDirection="LeftToRight" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="0,3,0,9"/>
+ <TextBlock HorizontalAlignment="Center" x:Name="ReleaseNumber" Style="{StaticResource Hint}" FlowDirection="LeftToRight"/>
+ <Border Background="{DynamicResource Soft}" CornerRadius="12" Padding="12" Margin="0,15,0,12">
+  <StackPanel>
+   <TextBlock Text="{DynamicResource Creator}" HorizontalAlignment="Center" Style="{StaticResource Hint}"/>
+   <TextBlock Text="{DynamicResource Developer}" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="18"/>
+   <TextBox Text="{DynamicResource AuthorProfile}" x:Name="ProfileLink" IsReadOnly="True" BorderThickness="0" Background="Transparent" FlowDirection="LeftToRight" HorizontalAlignment="Center" AutomationProperties.Name="{DynamicResource PublicProfile}"/>
+   <TextBlock Text="{DynamicResource Rights}" TextAlignment="Center" Style="{StaticResource Hint}"/>
+  </StackPanel>
+ </Border>
+ <TextBlock Text="{DynamicResource LocalPrivacy}" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+ <TextBlock Text="{DynamicResource AboutLicense}" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+</StackPanel><StackPanel x:Name="DiagnosticsPanel" Visibility="Collapsed"/>
+     <StackPanel x:Name="UsagePanel" Visibility="Collapsed">
+      <TextBlock Text="{DynamicResource ScopeTotals}" Style="{StaticResource Label}" />
+      <TextBlock x:Name="UsageTotals" Style="{StaticResource Hint}" LineHeight="21" Margin="0,5,0,12"/>
+      <TextBlock Text="{DynamicResource DriveUsage}" Style="{StaticResource Label}" />
+      <TextBlock x:Name="UsageDrive" Style="{StaticResource Hint}" LineHeight="21" Margin="0,5,0,12"/>
+      <TextBlock Text="{DynamicResource ScanMethod}" Style="{StaticResource Label}" />
+      <TextBlock x:Name="UsageEngine" Style="{StaticResource Hint}" LineHeight="21" Margin="0,5,0,12"/>
+      <TextBlock Text="{DynamicResource UnitsTitle}" Style="{StaticResource Label}" />
+      <TextBlock Text="{DynamicResource UnitsHelp}" Style="{StaticResource Hint}" LineHeight="21" Margin="0,5,0,0"/>
+     </StackPanel>
+     <StackPanel x:Name="Settings">
+      <TextBlock Text="{DynamicResource LanguageTitle}" Style="{StaticResource Label}" /><Button  Click="LanguageClick" Tag="&#xE774;" Content="{DynamicResource SwitchLang}" Style="{StaticResource Sub}" Margin="0,6,0,16"/>
+      <TextBlock Text="{DynamicResource Appearance}" Style="{StaticResource Label}" /><Button  x:Name="ThemePrefs" Click="ThemeClick" Tag="{DynamicResource SunMoon}" Content="{DynamicResource SwitchMode}" Style="{StaticResource Sub}" Margin="0,6,0,16"/>
+      <DockPanel><Button x:Name="Plus" Click="Larger"   Style="{StaticResource Sub}" Content="A+" DockPanel.Dock="Right" AutomationProperties.Name="{DynamicResource Grow}"/><Button x:Name="Minus" Click="Smaller"   Style="{StaticResource Sub}" Content="A−" DockPanel.Dock="Right" AutomationProperties.Name="{DynamicResource Shrink}"/><TextBlock x:Name="ZoomText" Style="{StaticResource Label}"/></DockPanel>
+      <CheckBox x:Name="Motion" IsChecked="True" Content="{DynamicResource Animations}" Margin="0,14"/>
+      <TextBlock Text="{DynamicResource SessionOnly}" Style="{StaticResource Hint}" />
+     </StackPanel>
+     <StackPanel x:Name="ExportOptions">
+      <TextBlock Text="{DynamicResource ExportNote}" Style="{StaticResource Hint}" FontSize="15"/>
+      <CheckBox x:Name="Redact" IsChecked="True" Content="{DynamicResource Privacy}" Margin="0,18"/>
+      <UniformGrid Columns="2"><Button x:Name="Csv" Click="Export" Tag="&#xE9F9;" Content="{DynamicResource ExportCsv}" Style="{StaticResource Sub}" /><Button x:Name="Json" Click="Export" Tag="&#xE943;" Content="{DynamicResource ExportJson}" Style="{StaticResource Primary}" /></UniformGrid>
+     </StackPanel>
+     <StackPanel x:Name="FiltersPanel" Visibility="Collapsed">
+      <DockPanel Margin="0,4"><TextBlock Text="{DynamicResource PathFilter}" Width="130" VerticalAlignment="Center"/><TextBox x:Name="PathBox"  FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource PathFilter}"/></DockPanel>
+<DockPanel Margin="0,4"><TextBlock Text="{DynamicResource Extension}" Width="130" VerticalAlignment="Center"/><TextBox x:Name="ExtBox"  FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource Extension}"/></DockPanel>
+<DockPanel Margin="0,4"><TextBlock Text="{DynamicResource Minimum}" Width="130" VerticalAlignment="Center"/><TextBox x:Name="MinBox"  FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource Minimum}"/></DockPanel>
+<DockPanel Margin="0,4"><TextBlock Text="{DynamicResource Maximum}" Width="130" VerticalAlignment="Center"/><TextBox x:Name="MaxBox"  FlowDirection="LeftToRight" AutomationProperties.Name="{DynamicResource Maximum}"/></DockPanel>
+<DockPanel Margin="0,4"><TextBlock Text="{DynamicResource Since}" Width="130" VerticalAlignment="Center"/><TextBox x:Name="FromBox"  FlowDirection="LeftToRight" ToolTip="YYYY-MM-DD" AutomationProperties.Name="{DynamicResource Since}"/></DockPanel>
+<DockPanel Margin="0,4"><TextBlock Text="{DynamicResource To}" Width="130" VerticalAlignment="Center"/><TextBox x:Name="ToBox"  FlowDirection="LeftToRight" ToolTip="YYYY-MM-DD" AutomationProperties.Name="{DynamicResource To}"/></DockPanel>
+      <TextBlock Text="YYYY-MM-DD" Style="{StaticResource Hint}" HorizontalAlignment="Right" Margin="0,6"/>
+      <TextBlock x:Name="FilterError" Foreground="{DynamicResource Warn}" TextWrapping="Wrap"/>
+      <UniformGrid Columns="2" Margin="0,12,0,0"><Button x:Name="Clear" Click="ClearFilters"  Content="{DynamicResource Clear}" Style="{StaticResource Sub}" /><Button x:Name="Apply" Click="ApplyFilters" Tag="&#xE73E;" Content="{DynamicResource Apply}" Style="{StaticResource Primary}" /></UniformGrid>
+     </StackPanel>
+    </StackPanel>
+   </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </Grid>
+ </Grid>
+</UserControl>

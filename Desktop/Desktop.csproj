@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>$(Product)</AssemblyName>
+    <AssemblyTitle>$(Product) — $(ProductSummary)</AssemblyTitle>
+    <Description>$(ProductTagline)</Description>
+    <ApplicationIcon>../Brand/$(Product).ico</ApplicationIcon>
+    <RootNamespace>Masaha.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Core/Core.csproj" /></ItemGroup>
+  <ItemGroup><Resource Include="../Brand/$(Product).png" Link="$(Product).png" /></ItemGroup>
+  <ItemGroup><Compile Include="../Qualification/Budget.cs" Link="Qualification/Budget.cs" /></ItemGroup>
+</Project>

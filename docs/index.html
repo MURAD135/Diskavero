@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1021">
+<title>Diskavero · ديسكافيرو لتحليل مساحة التخزين</title>
+<meta name="description" content="اكتشف الملفات والمجلدات التي تشغل مساحة قرصك باستخدام ديسكافيرو، تطبيق Windows محلي بالعربية والإنجليزية.">
+<link rel="alternate" hreflang="ar" href="./">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="diskavero.svg">
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">انتقل إلى المحتوى</a>
+<header class="wrap"><a class="brand" href="./"><img width="44" height="44" src="diskavero.svg" alt=""><span>Diskavero<small>تطوير: مراد عدنان خيون</small></span></a>
+<nav aria-label="التنقل"><a href="#tour">التطبيق</a><a href="#privacy">الخصوصية</a><a href="#build">البدء</a></nav>
+<a class="lang" lang="en" href="en.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>English</a></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div class="intro">
+<div class="eyebrow" dir="ltr"><i></i>WINDOWS 11 · x64 <b>0.5.2-alpha</b></div>
+<h1>أين تذهب<br><em>مساحة قرصك؟</em></h1>
+<p>اكتشف أكبر الملفات والمجلدات على جهازك. يعرض ديسكافيرو حجم كل عنصر على خريطة تفاعلية، ويُجري الفحص محليًا.</p>
+<div class="actions"><a class="primary" href="https://github.com/MURAD135/Diskavero">الشيفرة على GitHub <span aria-hidden="true">↗</span></a><a class="outline" href="#build">طريقة البناء <span aria-hidden="true">↓</span></a></div>
+</div>
+<div class="demo">
+<div class="bar"><strong>خريطة المساحة</strong><span>مثال تفاعلي</span></div>
+<div class="map" role="group" aria-label="اختر فئة من بيانات تجريبية">
+<button class="tile t0" type="button" aria-pressed="true" data-count="82" data-share="40" data-size="64"><strong>فيديو</strong><span dir="ltr">64 GB</span></button>
+<button class="tile t1" type="button" aria-pressed="false" data-count="245" data-share="20" data-size="32"><strong>مشاريع</strong><span dir="ltr">32 GB</span></button>
+<button class="tile t2" type="button" aria-pressed="false" data-count="814" data-share="10" data-size="16"><strong>صور</strong><span dir="ltr">16 GB</span></button>
+<button class="tile t3" type="button" aria-pressed="false" data-count="68" data-share="15" data-size="24"><strong>ألعاب</strong><span dir="ltr">24 GB</span></button>
+<button class="tile t4" type="button" aria-pressed="false" data-count="91" data-share="15" data-size="24"><strong>أخرى</strong><span dir="ltr">24 GB</span></button>
+</div>
+<div class="metric" aria-live="polite" aria-atomic="true"><strong id="item">فيديو</strong><span><bdi id="files">82</bdi> ملفًا</span><bdi id="percent" dir="ltr">40% · 64 GB</bdi></div>
+<p class="hint">اختر فئة لاستكشاف المثال. لا يقرأ الموقع ملفاتك.</p>
+</div>
+</section>
+<section class="tour" id="tour"><div><div class="kicker">داخل ديسكافيرو</div>
+<h2>من القرص إلى الملف</h2>
+<ol>
+<li><strong>حدّد النطاق</strong><p>اختر قرصًا محليًا أو مجلدًا واحدًا، ثم ابدأ الفحص بنفسك.</p></li>
+<li><strong>قارن الأحجام</strong><p>راجع الحجم المنطقي والمساحة المخصصة، واعرف متى تكون التغطية جزئية.</p></li>
+<li><strong>صدّر ما تحتاجه</strong><p>احفظ تقرير CSV أو JSON مع إخفاء الأسماء والمسارات والتواريخ افتراضيًا.</p></li>
+</ol></div>
+<figure><a href="app-ar.png"><img src="app-ar.png" width="1265" height="842" loading="lazy" alt="شاشة البداية في ديسكافيرو بخيارات اختيار المجلد والفحص الذكي"></a><figcaption>لقطة من التطبيق ببيانات تجريبية · افتحها للتكبير</figcaption></figure>
+</section>
+<section id="build" class="info"><div class="kicker">01 / WINDOWS</div><h2>بناء النسخة التجريبية</h2>
+<p>هذا إصدار للشيفرة المصدرية. استخدم Windows 11 x64 مع حزمة ‎.NET 10 SDK محدّثة. نزّل المصدر وفكّه، ثم شغّل الأمر التالي من مجلد المشروع.</p>
+<pre dir="ltr"><code>dotnet run --project Desktop/Desktop.csproj -c Release</code></pre>
+<a class="download" href="https://github.com/MURAD135/Diskavero/archive/refs/heads/main.zip">تنزيل الشيفرة المصدرية (ZIP) ↓</a>
+<p class="fine">لم يكتمل التحقق من تشغيل النسخة المستقلة في بيئة Windows نظيفة. لا يتضمن الموقع ملفًا تنفيذيًا. أبقِ حماية النظام مفعلة.</p>
+</section>
+<section id="privacy" class="info"><div class="kicker">02 / PRIVACY</div><h2>خصوصية ملفاتك</h2>
+<p>يحلل التطبيق بيانات الملفات الوصفية على جهازك. لا يرسل الفحص إلى خادم. قد تكشف التقارير أحجام الملفات وبنية المجلدات حتى بعد الإخفاء. راجعها قبل مشاركتها.</p>
+<p>لا نضيف تحليلات أو ملفات تعريف ارتباط للموقع. تسجّل GitHub Pages عنوان IP للزائر لأغراض الأمان.</p>
+<a href="https://github.com/MURAD135/Diskavero/blob/main/SECURITY.md">دليل الأمان والخصوصية ↗</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">خصوصية GitHub ↗</a></section>
+</main>
+<footer class="wrap"><span>إنشاء وتطوير مراد عدنان خيون</span><span dir="ltr">© 2026 Murad Adnan Khayoon</span><a href="https://github.com/MURAD135/Diskavero">GitHub ↗</a></footer>
+</body></html>
